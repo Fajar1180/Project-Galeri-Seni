@@ -1,153 +1,131 @@
-# Project: Gallery Art Lelang (UAS - Galeri Seni Digital)
+# Galeri Seni Digital — Sistem Informasi Galeri Seni & Manajemen Pameran
 
-**Mata Kuliah:** Pemrograman Berbasis Web
+Sistem informasi galeri seni digital berbasis Laravel yang menyediakan katalog karya seni virtual, profil seniman, jadwal pameran, lelang karya dengan simulasi bidding, artikel kritik seni, buku tamu, dan koleksi museum — dilengkapi panel administrasi dengan hak akses berbasis peran (RBAC).
 
-**Dosen Pengampu:** Adam Husain, ST., M.Kom.
+Dikembangkan oleh Kelompok 4: Julia, Fajar, Caryksha, Fito, Kiara, Aal Maulana, Ilham.
 
-**Waktu Pengumpulan:** 30 Januari 2026
+## Fitur Utama
 
----
+### Situs Publik
+- **Katalog Karya Seni (Galeri Virtual)** — daftar & detail karya lengkap dengan medium, tahun, dimensi, dan harga.
+- **Profil Seniman & Kurator** — bio, spesialisasi, dan galeri karya per seniman.
+- **Jadwal Pameran** — pameran upcoming/ongoing dengan lokasi dan rentang waktu.
+- **Lelang Karya (Bidding)** — pengguna login dapat memasang bid; harga terendah dan status lelang dikelola sistem.
+- **Artikel Kritik & Ulasan Seni** — blog dengan kategori (artikel/review), slug, dan status publikasi.
+- **Buku Tamu & Komentar** — pengunjung dapat meninggalkan komentar; admin dapat approve/reject/hapus.
+- **Koleksi Museum / Arsip** — katalog arsip dengan nomor koleksi, bahan, dan asal.
 
-## Identitas Kelompok (Kelompok 4)
+### Panel Admin (`/admin`)
+- Dashboard ringkasan data.
+- CRUD lengkap: karya seni, seniman, pameran, lelang, artikel, koleksi museum.
+- Moderasi komentar (approve/reject/destroy).
+- Manajemen pengguna (khusus super-admin).
+- Sidebar & akses modul dikontrol permission (`manage artworks`, `manage artists`, dst.) sehingga staff hanya melihat modul sesuai haknya.
 
-- Julia
-- Fajar
-- Caryksha
-- Fito
-- Kiara
-- Aal Maulana
-- Ilham
+### Autentikasi & Hak Akses
+- Login, registrasi, reset password, verifikasi email.
+- Role: `super-admin`, `staff-admin`, pengguna publik — via `spatie/laravel-permission`.
+- Middleware `role` dan `permission` pada route admin; proteksi Blade `@can` di view.
 
----
+## Teknologi
 
-## Deskripsi Singkat
-Proyek ini adalah Sistem Informasi Galeri Seni Digital & Manajemen Pameran yang dibangun menggunakan Laravel (tema kelompok: Seni Rupa & Desain Kreatif). Sistem menyediakan:
+| Komponen | Teknologi |
+| --- | --- |
+| Framework | Laravel 10.x (PHP) |
+| Hak Akses | spatie/laravel-permission |
+| Database | MySQL / MariaDB |
+| Frontend Publik | Bootstrap 5, Blade, Vite + Tailwind CSS |
+| Frontend Admin | AdminLTE 3 (Bootstrap) |
+| Build Assets | Vite, Tailwind CSS |
 
-- Halaman Publik: menampilkan katalog karya seni, profil seniman, jadwal pameran, halaman lelang, artikel, koleksi museum, dan buku tamu.
-- Halaman Admin: panel CRUD untuk mengelola karya seni, seniman, pameran, lelang, artikel, komentar, dan koleksi museum.
-- Autentikasi dan Role-Based Access Control (Spatie Laravel Permission) dengan role `super-admin`, `staff-admin`, dan `public`.
+## Persyaratan
 
----
+- PHP >= 8.1 dan extension: `pdo_mysql`
+- Composer
+- MySQL / MariaDB
+- Node.js + npm (untuk build aset frontend)
 
-## Modul (Opsi individual yang bisa dibagi ke anggota)
-
-1. Katalog Karya Seni (Artwork Database) — Frontend: Virtual Gallery / Backend: CRUD Artwork
-2. Profil Seniman & Kurator — Frontend: Artist Bio / Backend: CRUD Artist
-3. Jadwal Pameran / Exhibition — Frontend: Calendar / Backend: CRUD Exhibition
-4. Manajemen Lelang Karya — Frontend: Bidding Simulation / Backend: CRUD Auction
-5. Artikel Kritik & Ulasan Seni — Frontend: Blog / Backend: CRUD Article
-6. Buku Tamu & Komentar — Frontend: Wall of Comment / Backend: CRUD Comment
-7. Koleksi Museum / Arsip — Frontend: Museum Online / Backend: CRUD Collection
-
-> Catatan: Silakan susun pembagian tugas internal kelompok sesuai kesepakatan.
-
----
-
-## Akun Dummy (seeders)
-- Super Admin: `admin@gallery.com` / `password123`
-- Staff Admin: `staff@gallery.com` / `password123`
-- Public/User: `user@example.com` / `password123`
-
-Seeder yang membuat role & sample user:
-`database/seeders/RolePermissionSeeder.php`
-
-Seeder sample data:
-`database/seeders/SampleDataSeeder.php`
-
----
-
-## Persyaratan & Teknologi
-
-- Framework: Laravel 10.x
-- Package hak akses: `spatie/laravel-permission`
-- Database: MySQL / MariaDB
-- Frontend: Bootstrap 5 (publik) + AdminLTE (admin)
-- Storage: upload file ke disk `public` (disimpan di `storage/app/public`), symlink `public/storage`
-
----
-
-## Instalasi & Jalankan (lokal)
-
-1. Clone repository
+## Cara Instalasi
 
 ```bash
-git clone <repo-url>
-cd gallery_art_lelang
-```
+# 1. Clone repository
+git clone https://github.com/Fajar1180/Project-Galeri-Seni.git
+cd Project-Galeri-Seni
 
-2. Install dependency PHP
-
-```bash
+# 2. Install dependensi PHP
 composer install
+
+# 3. Konfigurasi lingkungan
 cp .env.example .env
 php artisan key:generate
 ```
 
-3. Konfigurasi database
+Edit `.env` sesuai MySQL Anda:
 
-- Edit file `.env` dan isi `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` sesuai MySQL Anda.
-
-4. Migrasi & Seed data
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=galeri_seni
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
 ```bash
+# 4. Buat database, lalu migrasi + seed
 php artisan migrate
 php artisan db:seed --class=RolePermissionSeeder
 php artisan db:seed --class=SampleDataSeeder
-```
 
-5. Buat symlink storage (jika belum)
-
-```bash
+# 5. Symlink storage untuk file upload
 php artisan storage:link
-```
 
-6. Install frontend assets & build
-
-```bash
+# 6. Build aset frontend
 npm install
 npm run build
-```
 
-7. Jalankan server lokal
-
-```bash
+# 7. Jalankan
 php artisan serve
 ```
 
-Kunjungi: `http://127.0.0.1:8000`
+Buka `http://127.0.0.1:8000`.
 
----
+## Akun Demo (hasil seeder)
 
-## Periksa Hak Akses (RBAC)
+| Role | Email | Password |
+| --- | --- | --- |
+| Super Admin | `admin@gallery.com` | `password123` |
+| Staff Admin | `staff@gallery.com` | `password123` |
+| Pengguna | `user@example.com` | `password123` |
 
-- Seeder `RolePermissionSeeder` membuat permission seperti `manage artworks`, `manage artists`, `manage exhibitions`, `manage auctions`, `manage articles`, `manage comments`, `manage collections`, dan role `super-admin`, `staff-admin`, `public`.
-- Di `routes/web.php` dan sidebar admin, akses modul dibatasi menggunakan middleware `permission:manage ...` dan Blade `@can(...)` sehingga staff hanya melihat menu yang sesuai permission.
+> Ganti akun dan password ini di produksi sebelum deploy.
 
-Jika Anda ingin menyesuaikan permission staff, edit `database/seeders/RolePermissionSeeder.php` lalu jalankan ulang seeder (atau update role via Tinker).
+## Struktur Project (ringkas)
 
----
+```
+app/
+  Http/
+    Controllers/
+      Admin/      # CRUD + moderasi (dashboard, artworks, artists, exhibitions, auctions, articles, comments, collections, users)
+      Auth/       # Login, registrasi, reset password
+      Public/     # Halaman publik (galeri, seniman, pameran, lelang, artikel, buku tamu, museum)
+      User/       # Dashboard pengguna
+    Middleware/   # CheckRole, CheckAdminRole, dll.
+  Models/         # User, Artwork, Artist, Exhibition, Auction, Bid, Article, Comment, Collection
+routes/
+  web.php         # Route publik, auth, admin (diproteksi role + permission)
+  auth.php        # Route autentikasi
+database/
+  migrations/     # Schema: users (+role), artworks, artists, exhibitions, auctions, articles, comments, collections, permission
+  seeders/        # RolePermissionSeeder, SampleDataSeeder
+resources/views/
+  public/  admin/  user/  auth/  layouts/
+storage/app/public # File upload (diakses via symlink public/storage)
+scripts/           # Helper verifikasi DB & data (standalone, tanpa bootstrap Laravel)
+```
 
-## Checklist Pengumpulan
+## Catatan
 
-- [ ] README terisi lengkap (identitas + cara instalasi + akun dummy)
-- [ ] Semua migrasi berjalan tanpa error
-- [ ] Seeder role & sample data berjalan
-- [ ] Storage symlink dibuat dan file image dapat diakses via `asset('storage/...')`
-- [ ] Role-based access diuji (login sebagai admin, staff, public)
-- [ ] Dokumentasi modul & pembagian tugas kolektif
-
----
-
-## Catatan Pengembang / Tips
-
-- Pastikan file default/fallback image yang dipakai seeder (`artworks/default.jpg`, `collections/default.jpg`) tersedia di `storage/app/public` atau ganti path di seeder.
-- Untuk menambahkan akun anggota kelompok, tambahkan seeder atau gunakan form register (jika diizinkan) lalu assign role.
-- Jika butuh bantuan menyiapkan README final dengan NIM/nomor grup, beri detail anggota dan saya akan memperbarui.
-
----
-
-Jika mau, saya bisa:
-- Perbarui README dengan pembagian modul per anggota (berikan mapping), atau
-- Tambahkan file placeholder gambar di `public/images` dan perbarui seeder untuk menggunakan file tersebut.
-
-Selamat mengerjakan UAS — beri tahu saya langkah selanjutnya yang Anda ingin saya kerjakan.
+- Gambar fallback seeder (`artworks/default.svg`, `collections/default.svg`) diharapkan tersedia di `storage/app/public`; sesuaikan bila menggunakan gambar lain.
+- Untuk menyesuaikan permission staff, edit `database/seeders/RolePermissionSeeder.php` lalu jalankan ulang seeder (atau kelola lewat Tinker).
+- Helper `scripts/check_db.php` & `scripts/verify_test_data.php` dapat dijalankan langsung dengan `php scripts/...` untuk memeriksa konektivitas DB tanpa memulai aplikasi.
