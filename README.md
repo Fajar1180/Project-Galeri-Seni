@@ -100,6 +100,60 @@ Buka `http://127.0.0.1:8000`.
 
 > Ganti akun dan password ini di produksi sebelum deploy.
 
+## 🚀 Cara Menjalankan (Live Demo)
+
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/Fajar1180/Project-Galeri-Seni.git
+   cd Project-Galeri-Seni
+   ```
+2. **Install dependensi PHP**
+   ```bash
+   composer install
+   ```
+3. **Konfigurasi lingkungan**
+   ```bash
+   cp .env.example .env
+   ```
+   Edit `.env` sesuai database MySQL Anda (`DB_CONNECTION=mysql`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
+4. **Generate API key aplikasi**
+   ```bash
+   php artisan key:generate
+   ```
+5. **Migrasi + seed data contoh**
+   ```bash
+   php artisan migrate --seed
+   ```
+6. **Build aset frontend**
+   ```bash
+   npm install
+   npm run build
+   ```
+7. **Jalankan aplikasi**
+   ```bash
+   php artisan serve
+   ```
+8. **Buka di browser** — `http://127.0.0.1:8000`
+
+## 📸 Tampilan Aplikasi
+
+Berikut tampilan aplikasi hasil live demo:
+
+![Beranda aplikasi](docs/img/01-home.png)
+*Halaman beranda — sambutan & navigasi modul galeri.*
+
+![Katalog karya seni](docs/img/02-gallery.png)
+*Katalog karya seni (galeri virtual).*
+
+![Jadwal pameran](docs/img/03-exhibitions.png)
+*Jadwal pameran (modul pameran).*
+
+![Halaman login](docs/img/04-login.png)
+*Halaman login untuk pengguna & admin.*
+
+![Dashboard admin](docs/img/05-admin-dashboard.png)
+*Dashboard panel admin (login sebagai super-admin).*
+
 ## Struktur Project (ringkas)
 
 ```
